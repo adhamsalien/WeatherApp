@@ -1,0 +1,110 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Weather App";
+}
+
+<style>
+    .weather-card {
+        max-width: 500px;
+        margin: 50px auto;
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        color: white;
+    }
+
+    .search-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            background: #00ff88;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+    .weather-info {
+        text-align: center;
+    }
+
+    .temp {
+        font-size: 4rem;
+        font-weight: bold;
+        margin: 20px 0;
+    }
+
+    .city {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .details {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #333;
+    }
+
+    .error {
+        color: #ff4757;
+        text-align: center;
+        padding: 20px;
+    }
+</style>
+
+<div class="weather-card">
+    <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Enter city name..." value="@Model.City" />
+        <button onclick="getWeather()">Search</button>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Error))
+    {
+        <div class="error">❌ @Model.Error</div>
+    }
+    else if (Model.Weather != null && Model.Weather.Main != null)
+    {
+        <div class="weather-info">
+            <div class="city">📍 @Model.Weather.Name</div>
+            <div class="temp">🌡️ @Model.Weather.Main.Temp°C</div>
+            <div>☁️ @(Model.Weather.Weather?[0]?.Description ?? "Unknown")</div>
+            <div class="details">
+                <div>💧 Humidity: @Model.Weather.Main.Humidity%</div>
+                <div>💨 Wind: @Model.Weather.Wind?.Speed km/h</div>
+                <div>🌡️ Feels like: @Model.Weather.Main.FeelsLike°C</div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="weather-info">
+            <p>🌤️ Enter a city name to get weather information</p>
+            <small>Example: London, Paris, Tokyo, New York</small>
+        </div>
+    }
+</div>
+
+<script>
+    function getWeather() {
+        var city = document.getElementById('cityInput').value;
+        if (city) {
+            window.location.href = '/?city=' + encodeURIComponent(city);
+        }
+    }
+</script>
